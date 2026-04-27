@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="../images/icon.jpg" type="image/x-icon" rel="icon">
+	<script type="text/javascript" src="../js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="../js/jquery-3.6.0.min.js"></script>
+  <script>
+    window.localStorage.nowbgm = "muted";
+    window.localStorage.ismusicplay = 0;
+  </script>
+  <title>恋的巡回，心的缝补</title>
+  
+  
+  <style>
+	@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+    body, html {
+      margin: 0;
+      padding: 0;
+    }
+    
+    #video-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    #video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    #skip-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 999;
+      cursor: pointer;
+      color:#D9D7D7;
+      font-size: 20px;
+	  font-family: "华文楷体", sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" src="../images/开场2音乐.MP3" autoplay></audio>
+  <div id="video-container">
+    <video id="video" src="../images/begin.mp4" autoplay muted></video>
+    <div id="skip-button"><strong></strong>跳过</strong></div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      var video = document.getElementById('video');
+      var skipButton = document.getElementById('skip-button');
+      
+      // 视频播放完毕后跳转到登陆页面
+      video.addEventListener('ended', function() {
+        window.location.href = 'start.html';
+      });
+      
+      // 点击跳过按钮直接跳转到登陆页面
+      skipButton.addEventListener('click', function() {
+        window.location.href = 'start.html';
+      });
+    };
+  </script>
+
+  <script>
+    
+  </script>
+</body>
+</html>

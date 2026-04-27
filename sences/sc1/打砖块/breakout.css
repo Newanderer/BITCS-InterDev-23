@@ -1,0 +1,33 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+canvas {
+  background: #f0f0f0;
+  display: block;
+  margin: 0 auto;
+}
+/*
+@media screen and (max-width : 9600) {
+  convas {
+    width : 960px;
+    height : 400px;
+  }
+}
+
+
+@media screen and (max-width : 960) {
+  convas {
+    width : 480px;
+    height : 200px;
+  }
+}
+
+@media screen and (max-width : 600) {
+  convas {
+    width : 300px;
+    height : 125px;
+  }
+}
+*/

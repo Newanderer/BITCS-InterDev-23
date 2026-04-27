@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<title>恋的巡回，心的缝补</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../images/icon.jpg" type="image/x-icon" rel="icon">
+    <script src="../js/nextpage.js"></script>
+    <script>
+        window.localStorage.nowbgm = "blue";
+        window.localStorage.nowclick = 0;
+    </script>
+
+<script>
+    window.onload = function() {
+        var array = JSON.parse(window.localStorage.userArr);
+        var index = window.localStorage.userid;
+        if (array[index].Achievement[6] == 1) {
+            var element = document.getElementById("ep");
+            if (element) {
+                element.style.display = "inline"; // 显示链接
+            }
+        }
+    }
+</script>
+   
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+        @font-face {
+            font-family: 'xingshu';
+            src: url("../fonts/字心坊初恋物语.ttf");}
+
+        
+        *{margin: 0;padding: 0;font-family: "xingshu", sans-serif;}
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            background-image: url("../images/theme.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        #video_container {
+            position: fixed;
+                top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+
+        }
+        #video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        section {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+			margin-right: 40%;
+            min-height: 100vh;
+            background-color: transparent;
+        }
+        .container {
+            border-radius: 50px / 50px;
+            border-bottom-left-radius: 0;
+            writing-mode: vertical-lr;
+            position: relative;
+            min-height: 400px;
+            background: #d27ab24d;
+            backdrop-filter: blur(5px);
+            text-align: center;
+            font-size: 2em;
+            padding: 30px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .containerer {
+            border-radius: 20px / 20px;
+            border-bottom-right-radius: 300px;
+            border-bottom-left-radius: 0;
+            border-top-right-radius: 0;
+            position: static;
+            width: 300px;
+            min-height: 300px;
+            background: #c352994d;
+            backdrop-filter: blur(5px);
+            text-align: justify;
+            padding: 30px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        }
+        h1
+        {
+            position: relative;
+            color: #900ca7f9;
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            cursor: pointer;
+            text-align: left;
+            opacity: 60;
+        }
+        a
+        {
+            text-decoration: blink;
+            font-size: 35px;
+            font-weight: 100;
+            color: rgb(55, 48, 117);
+            text-shadow: 2px 2px 5px rgb(186, 184, 184);
+            line-height: 65px;
+        }
+        a:hover
+        {
+            background-color: rgba(215, 65, 210, 0.45);
+            box-shadow: rgba(0, 0, 0, 0.3) 2px 8px 8px;
+            transform: translateY(-5px);
+			padding: 10px 10px 10px 10px;
+            border-radius: 120px / 120px;
+        }
+        @media (max-width: 1000px) {
+  a,h1 {
+    font-size: 30px;line-height: 50px;
+  }
+  a:hover
+        {
+			padding: 5px 5px 5px 5px;
+        }
+}
+    </style>
+</head>
+<body>
+
+    <audio id="music" src="../images/开场2音乐.MP3" autoplay loop></audio>
+
+    <script>
+    var music = document.getElementById("music");
+    var currentTime = 0;
+  
+    // 监听音乐播放事件
+    music.addEventListener("timeupdate", function() {
+      currentTime = music.currentTime;
+    });
+  
+    // 监听页面离开事件
+    window.addEventListener("beforeunload", function() {
+      sessionStorage.setItem("currentTime", currentTime);
+    });
+  
+    // 监听页面加载事件
+    window.addEventListener("load", function() {
+      var storedTime = sessionStorage.getItem("currentTime");
+      if (storedTime) {
+        music.currentTime = parseFloat(storedTime);
+        music.play();
+      }
+    });
+    </script>
+
+    <script>
+    window.onload = function() {
+      var musicPlayer = document.getElementById('music-player');
+      
+      // 在页面切换时播放音乐
+      window.addEventListener('beforeunload', function() {
+        musicPlayer.pause();
+      });
+    };
+  </script>
+
+    <section>
+        <div class="container">
+            <h1 id="logintitle" center>&nbsp;&nbsp;&nbsp;&nbsp;恋的巡回<br> &nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 心的缝补</h1>
+        </div>
+
+
+        <div class="containerer">
+            <p><a href="#" onclick="redirectToNewPage('../sences/sc0/sc0-1.html')" id="normal">NEW GAME</a></p>
+            <p><a href="#" onclick="redirectToNewPage('../sences/sc7/end.html')" style="text-align: right; display: none;"  id="ep">EP</a></p>
+            <p><a href="#" onclick="redirectToNewPage('../Achievement/achievement.html')" id="normal">ACHIEVEMENT</a></p>
+            <p><a href="#" onclick="redirectToNewPage('../save/load.html')" id="normal">LOAD</a></p>
+            <p><a href="#" onclick="redirectToNewPage('../images/background/background.html')" id="normal">SCENES</a></p>
+            <p><a href="#" onclick="redirectToNewPage('../self-intro/intro.html')" id="normal">ABOUT US</a></p>
+            <p><a href="#" onclick="redirectToNewPage('login.html')" text-align: right;" id="normal">EXIT</a></p>
+
+        </div>
+    </section>
+
+</body>

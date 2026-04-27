@@ -1,0 +1,307 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+.main {
+    margin: 20px auto;
+    width: 500px;
+    height: 560px;
+    border: 1px solid #2d2d2d;
+    position: absolute;
+    left: 500px;
+}
+
+.content {
+    margin: auto;
+    width: 452px;
+    height: 452px;
+    border: 1px solid #2d2d2d;
+}
+
+.content>div {
+    width: 84px;
+    height: 84px;
+    border: 1px solid #2d2d2d;
+    margin: 2px;
+    float: left;
+    background: rgb(210, 50, 170) url('../IMG/diglett00.jpg') no-repeat center;
+    background-size: cover;
+}
+
+.scoreboard {
+    width: 270px;
+    height: 70px;
+    border: 1px solid #2d2d2d;
+    position: absolute;
+    bottom: 20px;
+    left: 116px;
+}
+
+.start,
+.end {
+    width: 40px;
+    height: 20px;
+    position: absolute;
+    bottom: 10px;
+    left: 90px;
+}
+
+.end {
+    left: 140px;
+}
+
+.scoreboard p {
+    font-weight: bold;
+    font-size: 10px;
+    text-align: center;
+}
+
+.scoreboard p span {
+    color: rgb(64, 179, 255);
+}
+
+#popUp {
+    display: none;
+    width: 600px;
+    height: 70px;
+    background-color: rgba(9, 230, 255, 0.7);
+    position: absolute;
+    top: 150px;
+    left: 300px;
+    text-align: center;
+    font-size: 30px;
+    padding: 130px;
+}
+
+#popUp span {
+    color: rgb(70, 70, 198);
+}
+
+#close {
+    overflow: hidden;
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    text-indent: -141px;
+    background-size: cover;
+}
+
+#close img {
+    filter: drop-shadow(70px 70px yellow);
+    background-size: cover;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: -65px;
+    right: 74px;
+}
+
+@media screen and (max-width : 960px) {
+    * {
+        padding: 0;
+        margin: 0;
+    }
+    
+    .main {
+        margin: 20px auto;
+        width: 500px;
+        height: 560px;
+        border: 1px solid #2d2d2d;
+        position: absolute;
+        left: 50px;
+    }
+    
+    .content {
+        margin: auto;
+        width: 452px;
+        height: 452px;
+        border: 1px solid #2d2d2d;
+    }
+    
+    .content>div {
+        width: 84px;
+        height: 84px;
+        border: 1px solid #2d2d2d;
+        margin: 2px;
+        float: left;
+        background: rgb(210, 50, 170) url('../IMG/diglett00.jpg') no-repeat center;
+        background-size: cover;
+    }
+    
+    .scoreboard {
+        width: 270px;
+        height: 70px;
+        border: 1px solid #2d2d2d;
+        position: absolute;
+        bottom: 20px;
+        left: 116px;
+    }
+    
+    .start,
+    .end {
+        width: 40px;
+        height: 20px;
+        position: absolute;
+        bottom: 10px;
+        left: 90px;
+    }
+    
+    .end {
+        left: 140px;
+    }
+    
+    .scoreboard p {
+        font-weight: bold;
+        font-size: 10px;
+        text-align: center;
+    }
+    
+    .scoreboard p span {
+        color: rgb(64, 179, 255);
+    }
+    
+    #popUp {
+        display: none;
+        width: 300px;
+        height: 60px;
+        background-color: rgba(9, 230, 255, 0.7);
+        position: absolute;
+        top: 150px;
+        left: 20px;
+        text-align: center;
+        font-size: 30px;
+        padding: 130px;
+    }
+    
+    #popUp span {
+        color: rgb(70, 70, 198);
+    }
+    
+    #close {
+        overflow: hidden;
+        width: 60px;
+        height: 60px;
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        text-indent: -141px;
+        background-size: cover;
+    }
+    
+    #close img {
+        filter: drop-shadow(70px 70px yellow);
+        background-size: cover;
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        top: -65px;
+        right: 74px;
+    }
+}
+
+@media screen and (max-width : 600px) {
+    * {
+        padding: 0;
+        margin: 0;
+    }
+    
+    .main {
+        margin: 10px auto;
+        width: 250px;
+        height: 280px;
+        border: 0.5px solid #2d2d2d;
+        position: absolute;
+        left: 0;
+    }
+    
+    .content {
+        margin: auto;
+        width: 230px;
+        height: 230px;
+        border: 0.5px solid #2d2d2d;
+    }
+    
+    .content>div {
+        width: 40px;
+        height: 40px;
+        border: 0.5px solid #2d2d2d;
+        margin: 1px;
+        float: left;
+        background: rgb(210, 50, 170) url('../IMG/diglett00.jpg') no-repeat center;
+        background-size: cover;
+    }
+    
+    .scoreboard {
+        width: 135px;
+        height: 35px;
+        border: 0.5px solid #2d2d2d;
+        position: absolute;
+        bottom: 10px;
+        left: 58px;
+    }
+    
+    .start,
+    .end {
+        width: 20px;
+        height: 10px;
+        position: absolute;
+        bottom: 5px;
+        left: 45px;
+        font-size: 5px;
+    }
+    
+    .end {
+        left: 70px;
+    }
+    
+    .scoreboard p {
+        font-weight: bold;
+        font-size: 5px;
+        text-align: center;
+    }
+    
+    .scoreboard p span {
+        color: rgb(64, 179, 255);
+    }
+    
+    #popUp {
+        display: none;
+        width: 300px;
+        height: 35px;
+        background-color: rgba(9, 230, 255, 0.7);
+        position: absolute;
+        top: 75px;
+        left: 0px;
+        text-align: center;
+        font-size: 15px;
+        padding: 65px;
+    }
+    
+    #popUp span {
+        color: rgb(70, 70, 198);
+    }
+    
+    #close {
+        overflow: hidden;
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        text-indent: -70px;
+        background-size: cover;
+    }
+    
+    #close img {
+        filter: drop-shadow(35px 35px yellow);
+        background-size: cover;
+        width: 25px;
+        height: 25px;
+        position: absolute;
+        top: -32px;
+        right: 37px;
+    }
+}

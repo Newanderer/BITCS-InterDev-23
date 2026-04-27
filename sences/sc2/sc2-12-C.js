@@ -1,0 +1,147 @@
+var op =
+{
+    "background":["海边.png", 
+        "海边.png", 
+        "海边.png", 
+        "海边.png", 
+        "海边.png", 
+        "海边.png", 
+        "海边.png", 
+        "海边.png", 
+                ], 
+
+    "gamename": "第2章第十二幕C",
+
+    //用于设置音效
+    "music" : ["none", "海浪海鸥", "none", "none", "none", 
+                "none",  "pause", "none","none", "none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",],
+
+    //用于切换背景音乐，为none则不改变背景音乐
+    "bgm" :[
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",],
+
+
+    "type": 0,
+
+    "nextpage": "sc2/sc2-13.html",
+
+    "steps": 7,
+
+    "name": [
+            "旁白","旁白","旁白","旁白","旁白","旁白","旁白",
+        ],
+
+    "texts": [
+        "&nbsp;&nbsp;&nbsp;&nbsp;珑玉身着白色的连衣裙，头顶藤条编织的太阳帽，款款向你走来，在明媚的阳光下，干净而又清澈。",
+"&nbsp;&nbsp;&nbsp;&nbsp;海滩上游人喧闹，行人络绎，海浪一遍遍攀上沙滩，有轻轻地退回随之而来的浪花里，远处，水击打礁石的声音隐隐作响。",
+"&nbsp;&nbsp;&nbsp;&nbsp;棕榈树、游泳圈、冲浪板，还有太阳的光晕，这些在你眼里渐渐的模糊，",
+"&nbsp;&nbsp;&nbsp;&nbsp;但你却分明的看到那个白色的身影，一步一步地向你走来——",
+"&nbsp;&nbsp;&nbsp;&nbsp;海鸥不时地掠过，浪花吻着金黄色的沙滩，你满怀期待，望眼欲穿————",
+"&nbsp;&nbsp;&nbsp;&nbsp;二人互相靠近的那一刻，你们竟不约而同地相视一笑，灿烂而明媚，像是多年未见的老友一般。",
+"&nbsp;&nbsp;&nbsp;&nbsp;而后，你们在海滩上并肩而行，留下了两排深深浅浅的脚印。于是，这一天，海滩为你们记下了第一次约会的美好印迹。",
+
+
+ ],
+
+    "small": ["none", "none", "none", "none", 
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",],
+
+    "big": [ 
+                
+               
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",],
+
+    "bigpos": [
+                
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",
+                "none", "none", "none", "none","none", "none", "none", "none", "none",],
+};
+

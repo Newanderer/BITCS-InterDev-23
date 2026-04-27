@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<!--只要修改第329、618行的地址即可-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>恋的巡回，心的缝补</title>
+    <meta charset="utf-8" />
+    <title>恋的巡回，心的缝补</title>
+    <link href="../../../images/icon.jpg" type="image/x-icon" rel="icon" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      #btn {
+        width: 60%;
+        margin: auto;
+        margin-top: 50px;
+        position: relative;
+        padding: 10px 30px;
+        border: none;
+        color: #fff;
+        border-radius: 3px;
+        outline: none;
+        cursor: pointer;
+      }
+
+      #wrap {
+        margin: 0px auto;
+        background: url(img/block.gif);
+        position: relative;
+      }
+
+      #wrap div {
+        width: 35px;
+        height: 35px;
+        position: absolute;
+        /*float:left;*/
+        transition: 0.1s;
+      }
+
+      #wrap div img {
+        position: absolute;
+        bottom: 0;
+      }
+
+      #wrap div.object img {
+        left: 50%;
+        bottom: 50%;
+        margin-left: -15px;
+        margin-bottom: -15px;
+      }
+
+      /*
+			#wrap div.wall{
+				z-index:3;
+			}
+			#wrap div.key{
+				z-index:1;
+			}
+			#wrap div.person{
+				z-index:2;
+			}
+			*/
+      #wrap div.person img {
+        left: 50%;
+        margin-left: -25px;
+      }
+      #container {
+        font-family: "华文行楷";
+        border-radius: 50px / 50px;
+        border-bottom-left-radius: 0;
+        position: relative;
+        background: #d27ab24d;
+        backdrop-filter: blur(5px);
+        text-align: center;
+        font-size: 4em;
+        padding: 30px;
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      #containerer {
+        font-family: "华文楷体";
+        border-radius: 50px / 50px;
+        border-bottom-left-radius: 0;
+        position: relative;
+        backdrop-filter: blur(5px);
+        text-align: center;
+        font-size: 1.5em;
+        padding: 13px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="container">你没看错，就是推钥匙游戏desu！！！</div>
+
+    <div id="containerer">
+      胜利条件：把所有钥匙推到箱子上 <br>
+      若分辨率过小请跳过此游戏
+    </div>
+
+    <div id="containerer">
+      <input type="button" id="auto" value="这把不算！（重开本关）" />
+      <input type="button" id="prev" value="我要悔棋！（上一步）" />
+
+      <input type="button" id="nextLevel" value="好难，开摆！（跳过关卡）" />
+      <input
+        type="button"
+        id="prevLevel"
+        value="什么东西飞过去了？（返回上一关）"
+      />
+    </div>
+    <div id="wrap"></div>
+
+    <script>
+      var game = (function () {
+        var Game = {
+          // 获取wrap元素
+          oWrap: document.getElementById("wrap"),
+
+          // 地图的宽高大小
+          size: { x: 16, y: 16 },
+
+          // 第几关
+          level: 0,
+
+          // 步骤次数统计
+          stepNum: 0,
+
+          // 步骤存储器
+          step: {
+            // 人物的步骤数据存储
+            person: [],
+
+            // 箱子的参数存储
+            key: [],
+          },
+
+          // 关卡数据
+          mapData: [
+            // 第一关数据
+            [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2,
+              1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0,
+              0, 0, 0, 0, 0, 0, 1, 1, 1, 3, 0, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+              1, 2, 0, 3, 4, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 3, 1,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            ],
+            // 第二个数据
+            [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 1, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 3,
+              1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 1, 0, 1, 2, 1, 0,
+              0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0,
+              0, 1, 1, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1,
+              0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0,
+              0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            ],
+            // 第三关
+            [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+              0, 1, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 3, 2, 2, 2, 1, 0,
+              0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 1, 5, 2, 1, 0, 0, 0, 0, 0, 0, 1,
+              1, 0, 1, 1, 3, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0,
+              3, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0,
+              0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            ],
+            //  第四关
+            [
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 4, 1,
+              1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 1, 3, 0, 1, 1, 0, 0, 0, 0,
+              0, 0, 1, 2, 2, 2, 2, 1, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2,
+              2, 0, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 2, 2, 2, 1, 0, 0, 0, 1,
+              0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 3, 0,
+              3, 0, 0, 0, 3, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 3, 3, 0, 0, 0,
+              3, 0, 3, 0, 1, 0, 1, 1, 1, 0, 3, 0, 3, 0, 3, 0, 0, 1, 1, 1, 1, 0,
+              0, 0, 1, 1, 0, 0, 0, 3, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+              1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            ],
+            [],
+          ],
+
+          //自动过关数据
+          auto: [[40, 38, 37, 37, 39, 38, 38, 40, 39, 39], []],
+
+          // 初始化
+          init: function () {
+            var This = Game;
+            This.oWrap.style.cssText =
+              "width:" +
+              This.size.x * 35 +
+              "px;height:" +
+              This.size.y * 35 +
+              "px;";
+
+            // 上一步
+            document.getElementById("prev").onclick = This.prev;
+
+            // 上一关
+            document.getElementById("prevLevel").onclick = function () {
+              if (This.level > 0) {
+                This.level--;
+                This.createMap(This.level);
+              }
+            };
+
+            // 下一关
+            document.getElementById("nextLevel").onclick = function () {
+              if (This.level < This.mapData.length - 2) {
+                This.level++;
+                if (This.level == 1) alert("你过关！（当前进度 1 / 4）");
+                else if (This.level == 2) alert("你过关！（当前进度 2 / 4）");
+                else if (This.level == 3) alert("你过关！（当前进度 3 / 4）");
+              } else {
+                setTimeout(function () {
+                  window.location.href = "../sc3-3.html";
+                }, 50);
+              }
+              This.createMap(This.level);
+            };
+
+            // 自动播放
+            document.getElementById("auto").onclick = function () {
+              // 创建地图
+              This.createMap(This.level);
+
+              // 获取人物盒子
+              var oParent = This.getkey("person")[0];
+
+              // 获取人物图片
+              var oP = oParent.children[0];
+
+              // 定义计数
+              var kNum = 0;
+
+              // 开启定时器模拟按键
+              var timer = setInterval(function () {
+                var keyCode = This.auto[This.level][kNum];
+                This.controlFn(oP, oParent, keyCode);
+
+                kNum++;
+
+                // 判断清除定时器
+                if (kNum == This.auto[This.level].length) {
+                  clearInterval(timer);
+                }
+              }, 500);
+            };
+
+            This.createMap(This.level);
+          },
+
+          // 创建地图
+          createMap: function (lv) {
+            //地图大小
+            var oPerson, oDiv, oImg;
+            this.oWrap.innerHTML = "";
+            // 初始化步骤信息
+            this.step.person = [];
+            this.step.key = [];
+            this.stepNum = 0;
+
+            //创建 16*16个小格子
+            for (var i = 0; i < this.size.x * this.size.y; i++) {
+              switch (this.mapData[lv][i]) {
+                case 1:
+                  appDiv.call(this, i);
+                  oImg.src = "img/wall.png";
+                  oDiv.className = "wall";
+                  break;
+                case 2:
+                  appDiv.call(this, i);
+                  oImg.src = "img/object.jpg";
+                  oDiv.className = "object";
+                  oDiv.style.zIndex = 0;
+                  break;
+                case 3:
+                  appDiv.call(this, i);
+                  oImg.src = "img/key.jpg";
+                  oDiv.className = "key";
+                  break;
+                case 4:
+                  appDiv.call(this, i);
+                  oImg.src = "img/you.jpg";
+                  oDiv.className = "person";
+                  oPerson = oImg;
+                  break;
+              }
+            }
+
+            // 调用控制人物函数
+            this.controlPerson(oPerson);
+
+            // 创建div 和img标签
+            function appDiv(i) {
+              var x = i % this.size.x;
+              var y = parseInt(i / this.size.x);
+              oDiv = document.createElement("div");
+              oDiv.x = x;
+              oDiv.y = y;
+              oDiv.style.cssText =
+                "left:" +
+                x * 35 +
+                "px;top:" +
+                y * 35 +
+                "px;z-index:" +
+                y * this.size.x +
+                ";";
+              oImg = new Image();
+              oDiv.appendChild(oImg);
+              this.oWrap.appendChild(oDiv);
+            }
+          },
+
+          // 控制人物
+          controlPerson: function (oP) {
+            var This = this;
+            var oParent = oP.parentNode;
+            document.onkeydown = function (ev) {
+              ev = ev || window.event;
+              var keyCode = ev.keyCode;
+              This.controlFn(oP, oParent, keyCode);
+            };
+          },
+
+          // 控制函数
+          controlFn: function (oP, oParent, keyCode) {
+            // 记录移动信息
+            // 在stepNum的每一步都在step中person和创建一个空对象
+            // 并且把图片的src信息保存在这个对象的src中
+            this.step.person[this.stepNum] = {};
+            this.step.person[this.stepNum].src = oP.src;
+
+            switch (keyCode) {
+              // 左
+              case 37:
+                oP.src = "img/you.jpg";
+                this.movePerson({ x: -1 }, oParent);
+                break;
+              // 上
+              case 38:
+                oP.src = "img/you.jpg";
+                this.movePerson({ y: -1 }, oParent);
+                break;
+              // 右
+              case 39:
+                oP.src = "img/you.jpg";
+                this.movePerson({ x: 1 }, oParent);
+                break;
+              // 下
+              case 40:
+                oP.src = "img/you.jpg";
+                this.movePerson({ y: 1 }, oParent);
+                break;
+            }
+          },
+
+          // 人物移动
+          movePerson: function (mJson, oParent) {
+            var x = mJson.x || 0;
+            var y = mJson.y || 0;
+
+            // 获取key的个数
+            var okey = this.getkey("key", this.oWrap);
+
+            if (
+              this.mapData[this.level][
+                oParent.x + x + (oParent.y + y) * this.size.x
+              ] != 1
+            ) {
+              // 移动前记录前一个的位置信息
+              // 在step.person中记录人物移动前的位置信息
+              this.step.person[this.stepNum].x = oParent.x;
+              this.step.person[this.stepNum].y = oParent.y;
+
+              // oParent移动
+              oParent.x += x;
+              oParent.y += y;
+              oParent.style.left = oParent.x * 35 + "px";
+              oParent.style.top = oParent.y * 35 + "px";
+              oParent.style.zIndex = oParent.x + oParent.y * this.size.x;
+
+              // 步骤加一
+              this.stepNum++;
+
+              // 遍历所有的箱子
+              for (var i = 0; i < okey.length; i++) {
+                // 判断箱子的位置是不是在人物的上一步
+                if (okey[i].x == oParent.x && okey[i].y == oParent.y) {
+                  // 判断箱子上一步是不是墙壁
+                  if (
+                    this.mapData[this.level][
+                      okey[i].x + x + (oParent.y + y) * this.size.x
+                    ] != 1
+                  ) {
+                    //判断碰撞检测
+                    if (this.collision(okey[i], x, y)) {
+                      // 移动箱子之前记录之前的位置
+                      // 箱子也是  每次移动都在step中创建一个对象 保存箱子移动前 及箱子的下标
+                      this.step.key[this.stepNum - 1] = {};
+                      this.step.key[this.stepNum - 1].index = i;
+                      this.step.key[this.stepNum - 1].x = okey[i].x;
+                      this.step.key[this.stepNum - 1].y = okey[i].y;
+
+                      // 移动箱子
+                      okey[i].x += x;
+                      okey[i].y += y;
+                      okey[i].style.left = okey[i].x * 35 + "px";
+                      okey[i].style.top = okey[i].y * 35 + "px";
+                      okey[i].style.zIndex = okey[i].y * this.size.x;
+
+                      // 执行过关函数判断有没有过关
+                      this.pass();
+                    } else {
+                      oParent.x -= x;
+                      oParent.y -= y;
+                      oParent.style.left = oParent.x * 35 + "px";
+                      oParent.style.top = oParent.y * 35 + "px";
+                      oParent.style.zIndex =
+                        oParent.x + oParent.y * this.size.x;
+
+                      // 减少步骤移动
+                      this.stepNum--;
+                      this.step.person.pop();
+                    }
+                  } else {
+                    // 如果箱子上一个是墙壁 就不让人物运动
+                    oParent.x -= x;
+                    oParent.y -= y;
+                    oParent.style.left = oParent.x * 35 + "px";
+                    oParent.style.top = oParent.y * 35 + "px";
+                    oParent.style.zIndex = oParent.x + oParent.y * this.size.x;
+
+                    // 减少步骤移动
+                    this.stepNum--;
+                    this.step.person.pop();
+                  }
+                }
+              }
+            }
+          },
+
+          //箱子与箱子碰撞检测
+          collision: function (obj, x, y) {
+            // 获取所有的key
+            var okey = this.getkey("key", this.oWrap);
+
+            // 遍历key
+            for (var i = 0; i < okey.length; i++) {
+              if (okey[i] != obj) {
+                if (okey[i].x == obj.x + x && okey[i].y == obj.y + y) {
+                  return false;
+                }
+              }
+            }
+            return true;
+          },
+
+          // 获取key箱子的个数
+          getkey: function (cName, obj) {
+            obj = obj || document;
+            if (obj.getElementsByClassName) {
+              return obj.getElementsByClassName(cName);
+            } else {
+              var arr = [];
+              var allT = obj.getElementsByTagName("*");
+              for (var i = 0; i < allE.length; i++) {
+                var allTArr = allT[i].className.split(" ");
+                for (var j = 0; j < allTArr.length; i++) {
+                  if (arrTArr[i] == cName) {
+                    arr.push(arrT[i]);
+                    break;
+                  }
+                }
+              }
+              return arr;
+            }
+          },
+
+          // 过关检测
+          pass: function () {
+            var oobject = this.getkey("object", this.oWrap);
+            var okey = this.getkey("key", this.oWrap);
+            var passNum = 0;
+
+            // 遍历oobject
+            for (var i = 0; i < oobject.length; i++) {
+              // 遍历okey
+              for (var j = 0; j < okey.length; j++) {
+                // 判断 如果所有的oobject和okey的位置就passName +1
+                if (oobject[i].x == okey[j].x && oobject[i].y == okey[j].y) {
+                  passNum++;
+                }
+              }
+            }
+            if (passNum == oobject.length) {
+              if (this.level < this.mapData.length - 2) {
+                this.level++;
+                if (this.level == 1) alert("你过关！（当前进度 1 / 4）");
+                else if (this.level == 2) alert("你过关！（当前进度 2 / 4）");
+                else if (this.level == 3) alert("你过关！（当前进度 3 / 4）");
+              } else {
+                setTimeout(function () {
+                  window.location.href = "../sc3-3.html";
+                }, 50);
+              }
+              this.createMap(this.level);
+            }
+          },
+
+          // 上一步函数
+          prev: function () {
+            var This = Game;
+            // 获取人物
+            var oPerson = This.getkey("person", This.oWrap)[0];
+            // 获取所有的key
+            var akey = This.getkey("key", This.oWrap);
+            var okeyNow;
+
+            // 判断步数是否为0
+            if (This.stepNum != 0) {
+              // 通过step.person获取人物上一步的位置
+              oPerson.x = This.step.person[This.stepNum - 1].x;
+              oPerson.y = This.step.person[This.stepNum - 1].y;
+
+              // 通过人物的位置,设置人物的回退
+              oPerson.style.left = oPerson.x * 35 + "px";
+              oPerson.style.top = oPerson.y * 35 + "px";
+              oPerson.style.zIndex = oPerson.x + oPerson.y * This.size.x;
+              oPerson.children[0].src = This.step.person[This.stepNum - 1].src;
+
+              // 判断盒子有没有移动,有没有上一步
+              if (This.step.key[This.stepNum - 1]) {
+                okeyNow = akey[This.step.key[This.stepNum - 1].index];
+                okeyNow.x = This.step.key[This.stepNum - 1].x;
+                okeyNow.y = This.step.key[This.stepNum - 1].y;
+
+                // 设置盒子会到移动的上一步
+                okeyNow.style.left = okeyNow.x * 35 + "px";
+                okeyNow.style.top = okeyNow.y * 35 + "px";
+                okeyNow.style.zIndex = okeyNow.y * This.size.x;
+              }
+              This.stepNum--;
+            }
+          },
+        };
+
+        // return 初始化接口
+        return Game.init;
+      })();
+
+      // game通过初始化接口执行对象
+      game();
+
+      var a = (function () {
+        var b = 12;
+        var c = 10;
+        return b;
+      })();
+    </script>
+  </body>
+</html>

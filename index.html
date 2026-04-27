@@ -1,0 +1,95 @@
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="images/icon.jpg" type="image/x-icon" rel="icon">
+  <title>恋的巡回，心的缝补</title>
+  <script type="text/javascript" src="js/jquery-3.6.0.min.js"></script>
+	
+  <script src="https://static.runoob.com/assets/jquery-validation-1.14.0/lib/jquery.js"></script>
+
+    <audio id="music0" autoplay="autoplay" loop="loop" preload="preload" src="bgm/mute.mp3"
+        volume="1.0"></audio>
+        
+    <audio id="music1" autoplay="autoplay" loop="loop" preload="preload" src="bgm/mute.mp3"
+        volume="1.0"></audio>
+
+    <script>
+        var nowplay, num = 0, nowvolume = 1;
+        window.localStorage.nowvolume = 1;
+        function musicplay() {
+            setInterval(function () {
+                if (nowplay != window.localStorage.nowbgm) {
+                    nowplay = window.localStorage.nowbgm;
+                    $("#music" + num).animate({ volume: "0.0" }, 2000);
+                    num = (num + 1) % 2; //取模，实现交叉渐变
+                    document.getElementById("music" + num).src = "bgm/" + window.localStorage.nowbgm + ".mp3";
+                    $("#music" + num).animate({ volume: nowvolume }, 2000);
+                }
+                if (nowvolume != window.localStorage.nowvolume) {
+                    nowvolume = window.localStorage.nowvolume;
+                    $("#music" + num).animate({ volume: nowvolume }, 200);
+                } // 音量调节
+            }, 1000);
+        }
+    </script>
+	
+  <style>
+        @font-face {
+            font-family: 'xingshu';
+            src: url("fonts/字心坊初恋物语.ttf");}
+
+        html,body{
+            height:100%;
+            background-image: url("images/theme.JPG");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        #start {
+            text-decoration: none;
+            font-size: 50px;
+            font-weight: 600;
+            color:#ECECEC;
+            font-family: "xingshu", sans-serif;
+            text-shadow: 2px 2px 5px black;
+            padding: 15px;
+
+            border-radius: 35px;
+            opacity: 40%;
+            background-color: rgb(216, 93, 223);
+            border: none;
+
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            right:20%;
+            bottom: 20%;
+			transition: transform 0.8s;
+        }
+
+        #start:hover { transform: scale(1.2);
+        }
+        * {
+            margin: 0;
+            padding: 0;cursor: pointer;
+            cursor: pointer;
+        }
+
+@media (max-width: 1000px) {
+    #start {
+    font-size: 20px;
+  }
+}
+    </style>
+</head>
+	
+<body>
+	<iframe src="" width="0%" height="0%" frameborder="0" id="MAIN"></iframe>
+        <button id='start' type="button" onclick="window.document.getElementById('MAIN').src='pages/pre-video.html', musicplay(),  window.document.getElementById('start').style.display='none', window.document.getElementById('MAIN').style.width='100%', window.document.getElementById('MAIN').style.height='100%'">
+            <h1>樱吹雪的季节<br>
+                两人的初见<br>
+                是否早已命定的<br>
+                这一切&nbsp;？</h1>
+    </body>
+</html>

@@ -1,0 +1,130 @@
+/* 设置页面全局样式 */
+
+@font-face {
+    font-family: 'xingshu';
+    src: url("../fonts/字心坊初恋物语.ttf");}
+*{margin: 0;padding: 0;}
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 40px;
+  max-width: 1200px;
+  max-height: 1000px;
+  margin: 0 auto;
+  padding-top: 15px;
+}
+
+.glass {
+  border-radius: 10px;
+  padding: 60px;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.742);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.glass:hover {
+  transform: scale(1.02);
+}
+
+.mapId {
+  margin-top: 0;
+  text-align: center;
+  font-size: 30px;
+  font-family: 'xingshu';
+  color: hsla(0, 0%, 0%, 0.694);
+	letter-spacing: 3px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.button-container button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #fff;
+  background-color:#1F2C8A;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button:hover {
+  background-color: #0056b3;
+}
+
+.bg1 {
+  background-image: url("../images/theme.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 20px;
+  width: 320px;
+  height: 200px;
+  box-shadow: rgba(0, 0, 0, 0.3) 2px 8px 8px;
+
+}
+
+/* 设置头部导航栏样式 */
+.header {
+  background-color: transparent;
+  padding: 10px;
+}
+
+.logo {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav ul li {
+  margin-right: 10px;
+}
+
+nav ul li a {
+  color:#C4C3C3;
+  text-decoration: none;
+	font-family: 'xingshu';
+	font-size: 40px;
+}
+
+nav ul li a:hover {color:#79437a;
+    transform: translateY(-5px);
+    font-weight: bold;
+	font-size: 40px;
+}
+
+@media screen and (max-width: 9600px) {
+	.container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 960px) {
+	.container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 640px) {
+	.container {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}

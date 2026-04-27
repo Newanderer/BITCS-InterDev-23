@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+   
+<head>
+    <title>恋的巡回，心的缝补</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="../images/icon.jpg" type="image/x-icon" rel="icon">
+    <script src="../js/login-register.js"></script>
+    <script src="../js/nextpage.js"></script>
+
+	<script>
+        window.localStorage.nowbgm = "blue";
+    </script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function (){
+             // 检查本地存储是否包含用户名和密码
+            var is_remember = window.localStorage.MSYremember;
+            var storedUsername = window.localStorage.username;
+            var storedPassword = window.localStorage.password;
+  
+            if (storedUsername && is_remember != -1) {
+            // 自动填充登录表单
+            document.getElementById("logUN").value = storedUsername;
+            document.getElementById("logPWD").value = storedPassword;
+            }
+        })
+    </script>
+
+
+
+</head>
+
+<body>
+
+    <div id = "video_container">
+        <video id = "video" autoplay muted loop plays-inline>;
+            <source src = "../images/theme.mp4", type = "video/mp4">
+        </video>
+        <script>
+            window.onload = function() {
+                var video = document.getElementsById("theme_video");
+                video.addEventListener(("resize"), function() {
+                video.style.width = "100%";
+                video.style.height = "100%";
+            });
+
+            }
+        </script>
+
+    </div>
+
+    <div class="wrapper">
+        <form action="">
+            <h1>Login</h1>
+            <div class="input-box">
+                <input type="text" placeholder="昵 称" id="logUN" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" placeholder="密 码" id="logPWD" required>
+                <i class='bx bxs-lock-alt' ></i>
+            </div>
+
+            <div class="remember-forget">
+                <label><input type="checkbox" id="rememberMe" checked>记住密码</label>
+                <!--a href="../self-intro/intro.html">关于我们</a-->
+            </div>
+
+            <button type="submit" class="btn" onclick="log(event)">登录</button>
+
+            <div class="register-link">
+                <p>还 没 有 账 号 ?&nbsp;&nbsp;&nbsp;&nbsp;<a href="../pages/register.html">
+                    注 册 一 个 新 账 号
+                </a></p>
+            </div>
+        </form>
+    </div>
+
+	<audio id="music-player" src="../images/开场2音乐.MP3" autoplay loop></audio>
+
+  <script>
+    window.onload = function() {
+      var musicPlayer = document.getElementById('music-player');
+      
+      // 在页面切换时播放音乐
+      window.addEventListener('beforeunload', function() {
+        musicPlayer.pause();
+      });
+    };
+  </script>
+
+</body>
+
+</html>

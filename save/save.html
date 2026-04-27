@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恋的巡回，心的缝补</title>
+  <link rel="stylesheet" href="../css/archive.css">
+  <link href="../images/icon.jpg" type="image/x-icon" rel="icon">
+  <script src="../js/controll.js"></script>
+
+  <script>
+    var imgurl; // 在全局范围内定义 imgurl 变量
+    // 在页面加载时执行
+    window.onload = function () {
+      // 从localStorage中获取MSYGameName和MSYTime
+      var userArr = JSON.parse(window.localStorage.userArr);
+      var MSYGameName = userArr[window.localStorage.userid].MSYGameName; // 0 表示第一个存档点
+      var MSYTime = userArr[window.localStorage.userid].MSYTime; // 同样是第一个存档点
+      imgurl = userArr[window.localStorage.userid].MSYback;
+
+      // 将值设置到对应的元素中
+      for(var i = 0; i < 9; i++){
+        if(MSYGameName[i] != 0){
+          document.getElementById('gamename' + i).textContent = MSYGameName[i];
+          document.getElementById('time' + i).textContent = MSYTime[i];
+        }
+        if(imgurl[i] == 0) imgurl[i] = "images/achievement.JPG"
+      }
+
+    };
+  </script>
+
+  <style>
+    body{
+        background-image: url("../images/achievement.JPG");
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="header">
+    <h1 class="logo"></h1>
+    <nav>
+      <ul>
+        <li><a href="../Achievement/achievement.html">成就页</a></li>
+        <li><a href="../images/background/background.html">背景页</a></li>
+        <li><a href="../save/load.html">读档页</a></li>
+        <li><a href="../pages/theme.html">主页面</a></li>
+        <li><a href="#" onclick="back()">返回上一页面</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    var urlSearchParams = new URLSearchParams(window.location.search);
+    var referrer = urlSearchParams.get("referrer");
+    function back() {
+        window.location.replace(referrer);
+    }
+  </script>
+
+  <div class="container">
+
+    <div class="bg1" id="save1" onclick="Save(0);" onmouseover="changeImage('save1', imgurl[0])" onmouseout="resetImage('save1')">
+      <div class="glass">
+        <h2 class="mapId">存档一</h2>
+        <p id="gamename0" class="message"></p>
+        <p id="time0" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save2" onclick="Save(1);" onmouseover="changeImage('save2', imgurl[1])" onmouseout="resetImage('save2')">
+      <div class="glass">
+        <h2 class="mapId">存档二</h2>
+        <p id="gamename1" class="message"></p>
+        <p id="time1" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save3" onclick="Save(2);" onmouseover="changeImage('save3', imgurl[2])" onmouseout="resetImage('save3')">
+      <div class="glass">
+        <h2 class="mapId">存档三</h2>
+        <p id="gamename2" class="message"></p>
+        <p id="time2" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save4" onclick="Save(3);" onmouseover="changeImage('save4', imgurl[3])" onmouseout="resetImage('save4')">
+      <div class="glass">
+        <h2 class="mapId">存档四</h2>
+        <p id="gamename3" class="message"></p>
+        <p id="time3" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save5" onclick="Save(4);" onmouseover="changeImage('save5', imgurl[4])" onmouseout="resetImage('save5')">
+      <div class="glass">
+        <h2 class="mapId">存档五</h2>
+        <p id="gamename4" class="message"></p>
+        <p id="time4" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save6" onclick="Save(5);" onmouseover="changeImage('save6', imgurl[5])" onmouseout="resetImage('save6')">
+      <div class="glass">
+        <h2 class="mapId">存档六</h2>
+        <p id="gamename5" class="message"></p>
+        <p id="time5" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save7" onclick="Save(6);" onmouseover="changeImage('save7', imgurl[6])" onmouseout="resetImage('save7')">
+      <div class="glass">
+        <h2 class="mapId">存档七</h2>
+        <p id="gamename6" class="message"></p>
+        <p id="time6" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save8" onclick="Save(7);" onmouseover="changeImage('save8', imgurl[7])" onmouseout="resetImage('save8')">
+      <div class="glass">
+        <h2 class="mapId">存档八</h2>
+        <p id="gamename7" class="message"></p>
+        <p id="time7" class="message"></p>
+      </div>
+    </div>
+
+    <div class="bg1" id="save9" onclick="Save(8);" onmouseover="changeImage('save9', imgurl[8])" onmouseout="resetImage('save9')">
+      <div class="glass">
+        <h2 class="mapId">存档九</h2>
+        <p id="gamename8" class="message"></p>
+        <p id="time8" class="message"></p>
+      </div>
+    </div>
+
+    <script>
+      function changeImage(elementid, IMGURL) {
+        var container = document.getElementById(elementid);
+        if(IMGURL == "images/achievement.JPG"){
+          container.style.backgroundImage = 'url("../images/achievement.JPG")';
+        }
+        else{
+          container.style.backgroundImage = 'url("../images/background/' + IMGURL + '")';
+        }
+      }
+
+      function resetImage(elementid) {
+        var container = document.getElementById(elementid);
+        container.style.backgroundImage = 'url("../images/theme.JPG")';
+      }
+    </script>
+
+  </body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>恋的巡回，心的缝补</title>
+ <link href="../../images/icon.jpg" type="image/x-icon" rel="icon">
+    <link rel="stylesheet" href="../../css/usualpage.css" />
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script src="sc2-12-C.js"></script>
+    <script src="../../js/controll.js"></script>
+
+    <!--当前界面的bgm-->
+    <script>
+        window.localStorage.nowbgm = "恋爱";
+    </script>
+
+
+
+
+    <style>
+        .background-slider {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            opacity: 1;
+        }
+
+        .background-image {
+            background-image: url("../../images/background/海边.png"); /* 第一张背景图片的路径 */
+            position: absolute; /* 使用绝对定位，相对于父容器 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover; /* 保持图片完整显示，可能会有留白 */
+            background-repeat: no-repeat;
+            background-position: center; /* 图片居中对齐 */
+            background-color: black; /* 设置未被填充区域的背景颜色为黑色 */
+        }
+       
+        
+    </style>
+	
+    <audio id="music" src=""></audio>
+    <audio id="music2" src=""></audio>
+
+</head>
+
+<body>
+    <div class="background-slider">
+        <div class="background-image" id="1"></div>
+        <div class="background-image" id="2"></div>
+    </div>
+
+    <div id="move" onclick="{ MusicPlayer(); next_move();}"></div>
+    <div id="dialog" onclick="{ MusicPlayer(); next_move();}"></div>
+    <div id="text-box" onclick="{ MusicPlayer(); next_move();}">
+        <p id="name"></p>
+        <p id="texts"></p>
+    </div>
+    <div id="small">
+        <img src="../../images/背景/none.png" id="small_pic">
+    </div>
+    <div class="left">
+        <img id="left" src="../../images/背景/none.png">
+    </div>
+    <div class="middle">
+        <img id="middle" src="../../images/背景/none.png">
+    </div>
+    <div class="right">
+        <img id="right" src="../../images/背景/none.png">
+    </div>
+  
+    <div id="menu">  
+        <button class=op id="op_menu" onClick=" Menuplay()" ><strong>菜单</strong></button>&nbsp;&nbsp;&nbsp;
+        <button class=op id="op_dismenu" onClick=" disMenuplay()" ><strong>菜单</strong></button>&nbsp;&nbsp;&nbsp;
+       <button class=op id="op_return" onClick="Return()"><strong>首页</strong></button>&nbsp;&nbsp;&nbsp;
+        <button class=op id="op_load" onClick="redirectToNewPage('../../save/load.html')"><strong>读档</strong></button>&nbsp;&nbsp;&nbsp;
+        <button class=op id="op_save" onClick="redirectToNewPage('../../save/save.html')"><strong>存档</strong></button>&nbsp;&nbsp;&nbsp;
+        <button class="op" id="op_auto" onClick="startAutoClick();"><strong>自动</strong></button>&nbsp;&nbsp;&nbsp;
+        <button class=op id="op_skip" onClick="document.getElementById('skip').classList.toggle('active');" ><strong>跳过</strong></button>&nbsp;&nbsp;&nbsp;
+      
+    </div>
+
+
+
+    <div class="menuwindow" id="skip">
+        <h1 class="menutitle" id="config_h1">是否跳过这一章节</h1>
+
+        <div class="menuitemleft">
+            <button type="submit" class="btn" id="btn1" onClick="goto('../' + pagename);">是</button>
+        </div>
+
+        <div class="menuitemright">
+            <button type="submit" class="btn" id="btn2" onClick="document.getElementById('skip').classList.toggle('active');">否</button>
+        </div>
+    </div>     
+    
+    <script>
+        window.localStorage.MSYgamename = op.gamename;
+        window.localStorage.MSYbackgroundIMG = op.background[click];
+        window.onload = function(){
+            click = window.localStorage.nowclick;
+        }
+    </script>
+
+</body>
+
+</html>

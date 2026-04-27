@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+   
+<head>
+    <title>恋的巡回，心的缝补</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="../images/icon.jpg" type="image/x-icon" rel="icon">
+    <script src="../js/login-register.js"></script>
+    <script src="../js/nextpage.js"></script>
+
+    <script>
+        window.localStorage.nowbgm = "blue";
+    </script>
+    
+</head>
+
+<body>
+
+    <audio id="music-player" src="../images/开场2音乐.MP3" autoplay loop></audio>
+
+  <script>
+    window.onload = function() {
+      var musicPlayer = document.getElementById('music-player');
+      
+      // 在页面切换时播放音乐
+      window.addEventListener('beforeunload', function() {
+        musicPlayer.pause();
+      });
+    };
+  </script>
+
+    <div id = "video_container">
+        <video id = "video" autoplay muted loop plays-inline>;
+            <source src = "../images/theme.mp4", type = "video/mp4">
+        </video>
+        <script>
+            window.onload = function() {
+                var video = document.getElementsById("theme_video");
+                video.addEventListener(("resize"), function() {
+                video.style.width = "100%";
+                video.style.height = "100%";
+            });
+
+            }
+        </script>
+
+    </div>
+
+    <div class="wrapper">
+        <form action="">
+            <h1>Register</h1>
+            <div class="input-box">
+                <input type="text" placeholder="昵 称" required id="regUN">
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" placeholder="密 码" required id="regPWD">
+                <i class='bx bxs-lock-alt' ></i>
+            </div>
+
+            <button type="submit" class="btn" onclick="reg(event)">注 册</button>
+
+            <div class="register-link">
+                <p><a href="login.html">
+                    返 回 登 录 界 面
+                </a></p>
+            </div>
+        </form>
+    </div>
+    
+
+</body>
+
+</html>

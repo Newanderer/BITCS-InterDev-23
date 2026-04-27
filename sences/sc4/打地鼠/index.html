@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--修改.js文件第79行的地址；只要把第42行和第20行的500调成430~450就是困难版-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>恋的巡回，心的缝补</title>
+    <style></style>
+    <script src="JS/First.js"></script>
+    <link rel="stylesheet" href="CSS/First.css" />
+    <link href="../../../images/icon.jpg" type="image/x-icon" rel="icon" />
+
+    <style>
+      #container {
+        font-family: "华文行楷";
+        border-radius: 50px / 50px;
+        border-bottom-left-radius: 0;
+        position: relative;
+        background: #d27ab24d;
+        backdrop-filter: blur(5px);
+        text-align: center;
+        font-size: 4em;
+        padding: 30px;
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      #containerer {
+        font-family: "华文楷体";
+        position: relative;
+        backdrop-filter: blur(5px);
+        text-align: center;
+        font-size: 1.5em;
+        padding: 10px;
+      }
+      #skip-button {
+        position: absolute;
+        top: 100px;
+        right: 30px;
+        z-index: 999;
+        cursor: pointer;
+        color: #5b2a5b;
+        font-size: 30px;
+        font-family: "华文行楷", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="container">唯有此剑与此心不可辜负</div>
+
+    <div id="containerer">
+      面对前来阻挡自己计划的两人，任逸时启动了生命驱动装甲，释放了鼠型机器人。<br>
+      请你在一定时间内击败规定的机器人吧～ <br>
+      （此关卡为BOSS战，请你在不少于30s的游戏中击败足够机器人后，自行点击结束进行判定～）
+      <br>
+      作为徐特立班的一员，你的得分除以时间必须要高于75%哦
+    </div>
+
+    
+
+    <div id="containerer">
+      <div class="main">
+        <div class="content">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div class="scoreboard">
+          <p>计时：<span id="time">0 </span>秒</p>
+          <p>计分：<span id="score">0 </span>分</p>
+          <input class="start" id="start" type="button" value="开始" />
+          <input class="end" id="end" type="button" value="结束" />
+        </div>
+      </div>
+    </div>
+    <div id="popUp">
+      游戏结束，您的得分是<span id="upScore">0 </span>，耗时<span id="upTime">0 </span>秒 <br>
+      （请关闭弹窗，若达成过关条件将自动跳转至下一页面）
+      <script></script>
+      <div id="close">
+        <img src="IMG/close.png" alt="" />
+      </div>
+    </div>
+    <div id="skip-button"><strong></strong>开摆点这里（跳过游戏）</strong></div>
+    
+  </body>
+</html>

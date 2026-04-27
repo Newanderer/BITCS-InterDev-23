@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--只要修改.js中第102行的地址即可-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>恋的巡回，心的缝补</title>
+    <link rel="stylesheet" href="breakout.css" />
+
+    <title>恋的巡回，心的缝补</title>
+    <link href="../../../images/icon.jpg" type="image/x-icon" rel="icon" />
+
+    <style></style>
+
+    <style>
+      #container {
+        font-family: "华文行楷";
+        border-radius: 50px / 50px;
+        border-bottom-left-radius: 0;
+        position: relative;
+        background: #d27ab24d;
+        backdrop-filter: blur(5px);
+        text-align: center;
+        font-size: 4em;
+        padding: 30px;
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      #containerer {
+        font-family: "华文楷体";
+        position: relative;
+        backdrop-filter: blur(5px);
+        text-align: center;
+        font-size: 1.5em;
+        padding: 10px;
+      }
+      #skip-button {
+        position: absolute;
+        top: 100px;
+        right: 30px;
+        z-index: 999;
+        cursor: pointer;
+        color: #5b2a5b;
+        font-size: 30px;
+        font-family: "华文行楷", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="container">起床大作战！！！</div>
+
+    <div id="containerer">
+      你的起床的心意是否坚定？请击败脑海中一排排的睡意吧！<br>
+      胜利条件：操纵弹板，在规定的生命内弹击所有的方块 <br>
+      若分辨率过小请跳过此游戏
+    </div>
+    
+    <div id="skip-button"><strong></strong>开摆点这里（跳过游戏）</strong></div>
+
+    <canvas id="myCanvas" width="960" height="400"></canvas>
+    <script src="./breakout.js"></script>
+
+    <script>
+      window.onload = function () {
+        var skipButton = document.getElementById("skip-button");
+        skipButton.addEventListener("click", function () {
+          window.location.href = "../sc1-2.html";
+        });
+      };
+    </script>
+  </body>
+</html>
